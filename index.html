@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sibayu Encoder Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+
+  <div class="glow-orb2"></div>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="badge">SIBAYU ENCODER PRO</div>
+      <h1>HTML Encryption<br/>Engine</h1>
+      <p>Double AES-256-GCM · SHA-256 Integrity · Multi-Layer Shield</p>
+    </div>
+
+    <!-- Card -->
+    <div class="card">
+
+      <!-- Upload zone -->
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept=".html" onchange="onFileSelect(this)">
+        <span class="upload-icon">📁</span>
+        <div class="upload-label">Drop atau klik untuk upload file HTML</div>
+        <div class="upload-sub">Hanya file .html yang diterima</div>
+      </div>
+
+      <div class="file-selected" id="fileSelected">
+        <span>✅</span>
+        <span id="fileName">—</span>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="divider">ACTIVE PROTECTION LAYERS</div>
+
+      <!-- Protection badges -->
+      <div class="protection-grid">
+        <div class="prot-badge"><div class="dot"></div>AES-256-GCM Layer 1</div>
+        <div class="prot-badge"><div class="dot"></div>AES-256-GCM Layer 2</div>
+        <div class="prot-badge"><div class="dot"></div>SHA-256 Hash Verify</div>
+        <div class="prot-badge"><div class="dot"></div>Anti-Iframe</div>
+        <div class="prot-badge"><div class="dot"></div>Anti-WebDriver/Bot</div>
+        <div class="prot-badge"><div class="dot"></div>Anti-DevTools</div>
+        <div class="prot-badge"><div class="dot"></div>Key Obfuscation</div>
+        <div class="prot-badge"><div class="dot"></div>Canvas Fingerprint</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button class="btn btn-primary" id="encodeBtn" onclick="encodeHTML()">
+          🔐 Encode File
+        </button>
+        <button class="btn btn-secondary" onclick="downloadHTML()">⬇ Save</button>
+        <button class="btn btn-tertiary" onclick="copyToClipboard()">📋 Copy</button>
+      </div>
+
+      <!-- Output -->
+      <div class="output-wrap" id="outputWrap">
+        <div class="output-header">
+          <span class="output-title">OUTPUT · ENCRYPTED HTML</span>
+          <span class="output-stats" id="outputStats">—</span>
+        </div>
+        <textarea id="outputArea" rows="12" readonly></textarea>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Sibayu Encoder Pro · Double AES-GCM · v2.0
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
